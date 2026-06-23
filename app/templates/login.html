@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | Carbon Footprint{% endblock %}
+
+{% block content %}
+    <section class="auth-shell">
+        <div class="auth-card">
+            <p class="eyebrow">Welcome back</p>
+            <h1>Sign in</h1>
+            <p class="auth-copy">Save recent trips on this device.</p>
+
+            <form class="auth-form" method="post" data-loading-label="Signing in...">
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" name="username" autocomplete="username" required>
+                </label>
+
+                <label class="field">
+                    <span>Password</span>
+                    <input type="password" name="password" autocomplete="current-password" required>
+                </label>
+
+                <button type="submit" class="primary-button">Sign in</button>
+            </form>
+
+            <p class="auth-link">No account yet? <a href="{{ url_for('main.register') }}">Create one</a>.</p>
+        </div>
+    </section>
+{% endblock %}

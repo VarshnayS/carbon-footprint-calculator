@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Trips | Carbon Footprint{% endblock %}
+
+{% block content %}
+    <section class="dashboard-header">
+        <div>
+            <p class="eyebrow">Saved trips</p>
+            <h1>{{ summary.username }}'s trip garden</h1>
+            <p>Recent calculations and totals.</p>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Trips saved</span>
+            <strong>{{ summary.trip_count }}</strong>
+        </article>
+        <article class="stat-card">
+            <span>Total emissions</span>
+            <strong>{{ summary.total_emissions_kg }} kg</strong>
+        </article>
+        <article class="stat-card">
+            <span>Total savings vs petrol</span>
+            <strong>{{ summary.total_savings_vs_petrol_kg }} kg</strong>
+        </article>
+        <article class="stat-card">
+            <span>Average eco score</span>
+            <strong>{{ summary.average_score }}</strong>
+        </article>
+    </section>
+
+    <section class="calculator-layout dashboard-layout">
+        <div class="panel">
+            <div class="section-heading compact">
+                <p class="eyebrow">New</p>
+                <h2>Trip</h2>
+            </div>
+            {% set action_url = url_for('main.dashboard_calculate') %}
+            {% include "partials/calculator_form.html" %}
+        </div>
+
+        <div class="panel result-panel">
+            <div class="section-heading compact">
+                <p class="eyebrow">Latest</p>
+                <h2>Trip summary</h2>
+            </div>
+            {% include "partials/result_card.html" %}
+            {% include "partials/map_card.html" %}
+        </div>
+    </section>
+
+    <section class="history-panel">
+        <div class="section-heading compact">
+            <p class="eyebrow">History</p>
+            <h2>Saved trips</h2>
+        </div>
+
+        {% if summary.recent_journeys %}
+            <div class="history-list">
+                {% for item in summary.recent_journeys %}
+                    <article class="history-item">
+                        <div>
+                            <h3>{{ item.mode }}</h3>
+                            <p>{{ item.origin }} to {{ item.destination }}</p>
+                        </div>
+                        <div>
+                            <strong>{{ item.emissions_kg }} kg CO2e</strong>
+                            <p>{{ item.distance_km }} km, score {{ item.eco_score }}</p>
+                        </div>
+                        <div class="history-meta">
+                            <span>{{ item.distance_source }}</span>
+                            <small>{{ item.created_at }}</small>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>No saved trips yet</h3>
+                <p>Your next calculation will appear here.</p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

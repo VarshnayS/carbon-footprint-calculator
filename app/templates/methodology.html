@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works | Carbon-Footprint Tracker{% endblock %}
+
+{% block content %}
+    <section class="methodology-hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Model notes</p>
+            <h1>How the journey estimate is built</h1>
+            <p class="hero-text">
+                These assumptions keep each trip estimate readable without turning the calculator
+                into a formal climate accounting tool.
+            </p>
+        </div>
+    </section>
+
+    <section class="methodology-layout">
+        <article class="panel methodology-panel">
+            <h2>1. Geocoding locations</h2>
+            <p>
+                When a user enters places like <strong>Warwick</strong> or <strong>Manchester Piccadilly</strong>,
+                the app sends that query to <strong>OpenStreetMap Nominatim</strong>. Nominatim returns the
+                most likely coordinate match plus a display name for the UI.
+            </p>
+            <p>
+                This is why the app can accept natural place names instead of only latitude and longitude.
+                It also means ambiguous queries can still produce imperfect results, especially for very short
+                or unclear place names.
+            </p>
+            <p>
+                In local demo scenarios where Nominatim is unavailable, the app also includes a very small curated
+                fallback set for common showcase routes such as Warwick, Birmingham, Coventry, London, and Manchester.
+            </p>
+        </article>
+
+        <article class="panel methodology-panel">
+            <h2>2. Calculating route distance</h2>
+            <p>
+                For walking, cycling, and road-based modes, the app asks the public <strong>OSRM demo routing service</strong>
+                for a route distance. When OSRM returns geometry, the interface also draws the route on the map.
+            </p>
+            <p>
+                For train and plane journeys, OSRM is not a good source because it does not provide public rail or
+                flight routing in this setup. In those cases, the app falls back to straight-line distance multiplied
+                by a simple mode-specific factor.
+            </p>
+        </article>
+
+        <article class="panel methodology-panel">
+            <h2>3. Fallback behaviour</h2>
+            <p>
+                If OSRM is temporarily unavailable, the app does not fail completely. It estimates the trip from
+                straight-line distance and labels the result clearly. The map preview also falls back to a straight
+                line between origin and destination.
+            </p>
+            <p>
+                This makes the project more demo-friendly and shows defensive API handling, even though the estimate
+                is less realistic than a full routed path.
+            </p>
+        </article>
+
+        <article class="panel methodology-panel">
+            <h2>4. Estimating carbon emissions</h2>
+            <p>
+                The app uses a lightweight factor model in <strong>kg CO2e per passenger-km</strong> for each travel mode.
+                Once distance is known, emissions are calculated by multiplying distance by that factor.
+            </p>
+            <p>
+                Each result is also compared against a petrol-car baseline so the user can see whether a choice saved
+                emissions or created more emissions than a common reference trip.
+            </p>
+        </article>
+
+        <article class="panel methodology-panel">
+            <h2>5. Eco score</h2>
+            <p>
+                The eco score is not a scientific standard. It is an interpretable score designed to make relative
+                impact easier to compare. Lower-emission modes get a stronger score, while high-emission modes score lower.
+            </p>
+            <p>
+                The score is mainly useful for comparison within this app, not for comparing against external carbon tools.
+            </p>
+        </article>
+
+        <article class="panel methodology-panel">
+            <h2>6. Limitations</h2>
+            <ul class="methodology-list">
+                <li>The app uses simplified emissions factors rather than a full lifecycle model.</li>
+                <li>Public demo APIs can be rate-limited, unavailable, or return imperfect matches.</li>
+                <li>Train and flight distances are estimated, not routed from real timetable or airline data.</li>
+                <li>The eco score is designed for interpretability, not academic precision.</li>
+            </ul>
+        </article>
+    </section>
+{% endblock %}

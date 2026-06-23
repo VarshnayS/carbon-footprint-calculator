@@ -1,0 +1,50 @@
+{% if result and result.map %}
+    <article class="map-card">
+        <div class="map-card-header">
+            <div>
+                <p class="eyebrow">Route</p>
+                <h3>Journey map</h3>
+            </div>
+            {% if result.map.is_estimated %}
+                <span class="map-badge">Estimated path</span>
+            {% else %}
+                <span class="map-badge map-badge-live">OSRM route</span>
+            {% endif %}
+        </div>
+
+        <div
+            class="trip-map"
+            data-map-id="map-{{ result.calculated_at|replace(' ', '-')|replace(':', '-')|replace(',', '') }}"
+        ></div>
+        <script type="application/json" class="trip-map-data">{{ result.map|tojson }}</script>
+
+        <div class="map-meta">
+            <p><strong>Map source:</strong> {{ result.map.path_source }}</p>
+            <p>{{ result.map.note }}</p>
+        </div>
+    </article>
+{% elif result %}
+    <article class="map-card map-card-empty">
+        <div class="map-card-header">
+            <div>
+                <p class="eyebrow">Route</p>
+                <h3>Map unavailable</h3>
+            </div>
+        </div>
+        <p>The calculation completed, but no map data was returned for this result.</p>
+    </article>
+{% else %}
+    <article class="map-card map-card-empty">
+        <div class="map-card-header">
+            <div>
+                <p class="eyebrow">Route</p>
+                <h3>Map</h3>
+            </div>
+            <span class="map-badge">Waiting</span>
+        </div>
+        <div class="map-placeholder" aria-hidden="true">
+            <span></span>
+            <span></span>
+        </div>
+    </article>
+{% endif %}

@@ -1,0 +1,83 @@
+{% if error %}
+    <div class="result-card result-error">
+        <h3>Try another route</h3>
+        <p>{{ error }}</p>
+    </div>
+{% elif result %}
+    <article class="result-card">
+        <div class="result-header">
+            <div>
+                <p class="eyebrow">Latest</p>
+                <h3>{{ result.mode_label }}</h3>
+                <p>{{ result.origin_label }} to {{ result.destination_label }}</p>
+            </div>
+            <div
+                class="score-ring score-{{ result.impact_band|lower|replace(' ', '-') }}"
+                style="--score: {{ result.eco_score }};"
+                aria-label="Eco score {{ result.eco_score }}"
+            >
+                <span>{{ result.eco_score }}</span>
+            </div>
+        </div>
+
+        <div class="result-grid">
+            <div class="metric-card">
+                <span>Distance</span>
+                <strong>{{ result.distance_km }} km</strong>
+                <small>{{ result.distance_miles }} miles</small>
+            </div>
+            <div class="metric-card">
+                <span>Emissions</span>
+                <strong>{{ result.emissions_kg }} kg CO2e</strong>
+                <small>{{ result.impact_band }}</small>
+            </div>
+            <div class="metric-card">
+                <span>Vs petrol car</span>
+                <strong>
+                    {% if result.savings_vs_petrol_kg >= 0 %}
+                        {{ result.savings_vs_petrol_kg }} kg saved
+                    {% else %}
+                        {{ result.savings_vs_petrol_kg | abs }} kg higher
+                    {% endif %}
+                </strong>
+                <small>baseline: {{ result.petrol_baseline_kg }} kg CO2e</small>
+            </div>
+        </div>
+
+        <div class="result-meta">
+            <p>{{ result.journey_note }}</p>
+            <p>{{ result.distance_note }}</p>
+            <p class="muted">{{ result.distance_source }} - {{ result.calculated_at }}</p>
+        </div>
+    </article>
+{% else %}
+    <article class="result-card result-empty">
+        <div class="result-header">
+            <div>
+                <p class="eyebrow">Ready</p>
+                <h3>No trip yet</h3>
+                <p>Choose a route to grow the score.</p>
+            </div>
+            <div class="score-ring score-empty" style="--score: 0;" aria-label="No eco score yet">
+                <span>--</span>
+            </div>
+        </div>
+        <div class="result-grid">
+            <div class="metric-card">
+                <span>Distance</span>
+                <strong>-- km</strong>
+                <small>-- miles</small>
+            </div>
+            <div class="metric-card">
+                <span>Emissions</span>
+                <strong>-- kg CO2e</strong>
+                <small>waiting</small>
+            </div>
+            <div class="metric-card">
+                <span>Vs petrol car</span>
+                <strong>-- kg</strong>
+                <small>baseline</small>
+            </div>
+        </div>
+    </article>
+{% endif %}

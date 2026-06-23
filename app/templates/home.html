@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+    <section class="app-screen" id="calculator">
+        <div class="screen-heading">
+            <div>
+                <p class="eyebrow">Carbon footprint calculator</p>
+                <h1>Plan a lighter trip.</h1>
+            </div>
+            {% if current_user %}
+                <a class="quiet-link" href="{{ url_for('main.dashboard') }}">Saved trips</a>
+            {% else %}
+                <a class="quiet-link" href="{{ url_for('main.register') }}">Save trips</a>
+            {% endif %}
+        </div>
+
+        <div class="app-layout">
+            <section class="calculator-card" aria-label="Trip calculator">
+                <div class="card-heading">
+                    <h2>Trip</h2>
+                    <span>kg CO2e</span>
+                </div>
+                {% set action_url = url_for('main.calculate') %}
+                {% include "partials/calculator_form.html" %}
+            </section>
+
+            <section class="result-panel" aria-label="Trip result">
+                {% include "partials/result_card.html" %}
+                {% include "partials/map_card.html" %}
+            </section>
+        </div>
+    </section>
+{% endblock %}

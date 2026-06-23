@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | Carbon Footprint{% endblock %}
+
+{% block content %}
+    <section class="auth-shell">
+        <div class="auth-card">
+            <p class="eyebrow">Save trips</p>
+            <h1>Create account</h1>
+            <p class="auth-copy">Keep recent calculations available on this device.</p>
+
+            <form class="auth-form" method="post" data-loading-label="Creating account...">
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" name="username" minlength="3" autocomplete="username" required>
+                </label>
+
+                <label class="field">
+                    <span>Password</span>
+                    <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+                </label>
+
+                <label class="field">
+                    <span>Confirm password</span>
+                    <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required>
+                </label>
+
+                <button type="submit" class="primary-button">Create account</button>
+            </form>
+
+            <p class="auth-link">Already registered? <a href="{{ url_for('main.login') }}">Sign in</a>.</p>
+        </div>
+    </section>
+{% endblock %}

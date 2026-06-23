@@ -1,0 +1,14 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#F3EFE4"/>
+  <rect x="48" y="40" width="1104" height="68" rx="18" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="72" y="58" width="260" height="32" rx="10" fill="#173C32"/>
+  <rect x="48" y="144" width="700" height="248" rx="28" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="780" y="144" width="372" height="248" rx="28" fill="#173C32"/>
+  <rect x="48" y="424" width="352" height="120" rx="24" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="424" y="424" width="352" height="120" rx="24" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="800" y="424" width="352" height="120" rx="24" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="48" y="576" width="540" height="96" rx="24" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <rect x="612" y="576" width="540" height="96" rx="24" fill="#FFFDF8" stroke="#D7D0C0"/>
+  <text x="84" y="213" fill="#173C32" font-family="Arial, sans-serif" font-size="48" font-weight="700">Homepage screenshot placeholder</text>
+  <text x="84" y="272" fill="#5A6F65" font-family="Arial, sans-serif" font-size="26">Replace with a real image after deployment or a local run.</text>
+</svg>

@@ -1,0 +1,74 @@
+<form
+    class="journey-form"
+    method="post"
+    action="{{ action_url }}"
+    data-loading-label="Calculating..."
+>
+    <div class="example-strip">
+        <p class="example-label">Quick routes</p>
+        <div class="example-buttons">
+            {% for example in demo_examples %}
+                <button
+                    type="button"
+                    class="example-button"
+                    data-example-origin="{{ example.origin }}"
+                    data-example-destination="{{ example.destination }}"
+                    data-example-mode="{{ example.mode }}"
+                >
+                    {{ example.label }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <fieldset class="mode-picker">
+        <legend>Mode</legend>
+        <div class="mode-grid">
+            {% for option in transport_options %}
+                <label class="mode-tile {% if form_data.mode == option.key %}is-selected{% endif %}">
+                    <input
+                        type="radio"
+                        name="mode"
+                        value="{{ option.key }}"
+                        {% if form_data.mode == option.key %}checked{% endif %}
+                        required
+                    >
+                    <span class="mode-dot mode-dot-{{ option.key }}" aria-hidden="true"></span>
+                    <span>{{ option.label }}</span>
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+
+    <div class="route-fields">
+        <label class="field">
+            <span>From</span>
+            <input
+                type="text"
+                name="origin"
+                placeholder="Warwick"
+                value="{{ form_data.origin }}"
+                required
+            >
+        </label>
+
+        <button type="button" class="swap-button" data-swap-route aria-label="Swap origin and destination">
+            Swap
+        </button>
+
+        <label class="field">
+            <span>To</span>
+            <input
+                type="text"
+                name="destination"
+                placeholder="Birmingham"
+                value="{{ form_data.destination }}"
+                required
+            >
+        </label>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="primary-button">Calculate impact</button>
+    </div>
+</form>
